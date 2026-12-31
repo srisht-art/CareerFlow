@@ -2,9 +2,9 @@
 import streamlit as st
 
 from config import get_settings
-from src.database.connection import check_connection, get_engine
+from src.database.connection import get_engine
 from src.database.setup import init_db
-from src.ui import applications, companies, foundation
+from src.ui import applications, companies, dashboard
 
 
 @st.cache_resource
@@ -21,7 +21,7 @@ def main() -> None:
     engine = load_engine()
 
     def home():
-        foundation.render(settings, check_connection(engine))
+        dashboard.render(engine)
 
     def applications_page():
         applications.render(engine)
@@ -30,7 +30,7 @@ def main() -> None:
         companies.render(engine)
 
     st.navigation([
-        st.Page(home, title="Home", default=True),
+        st.Page(home, title="Dashboard", default=True),
         st.Page(applications_page, title="Applications", url_path="applications"),
         st.Page(companies_page, title="Companies", url_path="companies"),
     ]).run()
