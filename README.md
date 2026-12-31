@@ -1,6 +1,6 @@
 # CareerFlow
 
-Intelligent job application tracker. Status: **M1 (data layer)**.
+Intelligent job application tracker. Status: **M2 (application management)**.
 
 ## Run (Windows PowerShell)
 

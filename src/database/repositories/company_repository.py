@@ -26,3 +26,7 @@ def find_by_name(session: Session, user_id: int, name: str) -> Company | None:
 def list_all(session: Session, user_id: int) -> list[Company]:
     query = select(Company).where(Company.user_id == user_id).order_by(Company.name)
     return list(session.scalars(query))
+
+
+def delete(session: Session, company: Company) -> None:
+    session.delete(company)

@@ -12,4 +12,4 @@ def render(settings: Settings, database_ok: bool) -> None:
         st.success("Database connection is working.")
     else:
         st.error("Database connection failed. Check DATABASE_URL in .env.")
-    st.info("M1 (data layer) is in place. Screens arrive in M2.")
+    st.info("Use the sidebar to manage companies and applications. The dashboard arrives in M3.")

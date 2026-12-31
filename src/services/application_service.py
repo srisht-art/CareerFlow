@@ -41,3 +41,23 @@ def list_applications(session: Session, user_id: int) -> list[Application]:
 
 def delete_application(session: Session, user_id: int, application_id: int) -> None:
     repo.delete(session, _require_application(session, user_id, application_id))
+
+
+def find_duplicate(session: Session, user_id: int, data: ApplicationInput) -> Application | None:
+    """Same company and same job title, ignoring capital letters."""
+    title = data.job_title.casefold()
+    for application in repo.list_all(session, user_id):
+        if application.company_id == data.company_id and application.job_title.casefold() == title:
+            return application
+    return None
+
+
+def search_applications(
+    session: Session, user_id: int, text: str = "", status: str | None = None
+) -> list[Application]:
+    text = text.strip().casefold()
+    return [
+        a for a in repo.list_all(session, user_id)
+        if (status is None or a.status == status)
+        and (text in a.job_title.casefold() or text in a.company.name.casefold())
+    ]
