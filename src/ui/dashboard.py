@@ -1,20 +1,27 @@
 """Home page: key numbers and charts."""
+from datetime import date
+
 import plotly.express as px
 import streamlit as st
 
 from src.database.connection import session_scope
 from src.database.setup import DEFAULT_USER_ID as USER
 from src.services.analytics_service import summarize
+from src.services.reminder_service import group_open_reminders
 
 
 def render(engine) -> None:
     st.title("Dashboard")
     with session_scope(engine) as session:
         summary = summarize(session, USER)
+        overdue = len(group_open_reminders(session, USER, date.today())["Overdue"])
 
     if summary.total == 0:
         st.info("No applications yet. Add one on the Applications page.")
         return
+
+    if overdue:
+        st.warning(f"{overdue} overdue reminder(s). Check the Reminders page.")
 
     columns = st.columns(4)
     columns[0].metric("Total", summary.total)

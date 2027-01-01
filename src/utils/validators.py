@@ -1,5 +1,6 @@
 """Checks input before it reaches the database."""
-from datetime import date
+from datetime import date, datetime
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -40,3 +41,17 @@ class ApplicationInput(_Input):
         if value not in STATUSES:
             raise ValueError(f"must be one of: {', '.join(STATUSES)}")
         return value
+
+
+class InterviewInput(_Input):
+    application_id: int
+    round_name: str = Field(min_length=1, max_length=100)
+    interview_date: datetime | None = None
+    outcome: Literal["Pending", "Passed", "Failed", "Cancelled"] = "Pending"
+    notes: str | None = None
+
+
+class ReminderInput(_Input):
+    application_id: int
+    reminder_date: date
+    reminder_type: str = Field(min_length=1, max_length=50)

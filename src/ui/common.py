@@ -2,6 +2,8 @@
 import streamlit as st
 from pydantic import ValidationError
 
+from src.services.application_service import list_applications
+
 
 def flash(message: str) -> None:
     """Show a success message after the page reloads."""
@@ -20,3 +22,10 @@ def show_error(error: ValueError) -> None:
             st.error(f"{item['loc'][0]}: {item['msg']}")
     else:
         st.error(str(error))
+
+
+def application_choices(session, user_id: int) -> dict[int, str]:
+    return {
+        a.id: f"{a.job_title} at {a.company.name} (#{a.id})"
+        for a in list_applications(session, user_id)
+    }
