@@ -4,7 +4,7 @@ import streamlit as st
 from src.database.connection import session_scope
 from src.database.setup import DEFAULT_USER_ID as USER
 from src.services import email_service as service
-from src.ui.common import application_choices, flash, show_error, show_flash
+from src.ui.common import TABLE_COLUMNS, application_choices, flash, show_error, show_flash
 
 
 def render(engine) -> None:
@@ -48,6 +48,6 @@ def render(engine) -> None:
 
     st.subheader("History")
     if history:
-        st.dataframe(history, hide_index=True)
+        st.dataframe(history, hide_index=True, column_config=TABLE_COLUMNS)
     else:
         st.info("No emails recorded yet.")

@@ -4,7 +4,7 @@ import streamlit as st
 from src.database.connection import session_scope
 from src.database.setup import DEFAULT_USER_ID as USER
 from src.services import company_service as service
-from src.ui.common import flash, show_error, show_flash
+from src.ui.common import TABLE_COLUMNS, flash, show_error, show_flash
 from src.utils.validators import CompanyInput
 
 FIELDS = ("name", "website", "location", "notes")
@@ -46,7 +46,7 @@ def render(engine) -> None:
         if not rows:
             st.info("No companies yet.")
             return
-        st.dataframe(rows, hide_index=True, column_order=FIELDS)
+        st.dataframe(rows, hide_index=True, column_config=TABLE_COLUMNS, column_order=FIELDS)
         by_id = {row["id"]: row for row in rows}
         chosen = st.selectbox("Company to edit", by_id, format_func=lambda i: by_id[i]["name"])
         values = _form(f"edit_company_{chosen}", by_id[chosen], "Save changes")

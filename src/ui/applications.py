@@ -6,7 +6,7 @@ from src.database.models import STATUSES
 from src.database.setup import DEFAULT_USER_ID as USER
 from src.services import application_service as service
 from src.services.company_service import list_companies
-from src.ui.common import flash, show_error, show_flash
+from src.ui.common import TABLE_COLUMNS, flash, show_error, show_flash
 from src.utils.validators import ApplicationInput
 
 FIELDS = ("company_id", "job_title", "job_url", "salary", "status", "applied_date")
@@ -75,7 +75,7 @@ def render(engine) -> None:
             st.info("No matching applications.")
             return
         st.dataframe(
-            list(by_id.values()), hide_index=True,
+            list(by_id.values()), hide_index=True, column_config=TABLE_COLUMNS,
             column_order=("company", "job_title", "status", "applied_date", "salary", "job_url"),
         )
         chosen = st.selectbox(

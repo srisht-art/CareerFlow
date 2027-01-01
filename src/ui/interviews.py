@@ -6,7 +6,7 @@ import streamlit as st
 from src.database.connection import session_scope
 from src.database.setup import DEFAULT_USER_ID as USER
 from src.services import interview_service as service
-from src.ui.common import application_choices, flash, show_error, show_flash
+from src.ui.common import TABLE_COLUMNS, application_choices, flash, show_error, show_flash
 from src.utils.validators import InterviewInput
 
 OUTCOMES = ("Pending", "Passed", "Failed", "Cancelled")
@@ -68,7 +68,7 @@ def render(engine) -> None:
             return
         st.dataframe(
             [{"application": applications[r["application_id"]], **r} for r in by_id.values()],
-            hide_index=True,
+            hide_index=True, column_config=TABLE_COLUMNS,
             column_order=("application", "round_name", "interview_date", "outcome", "notes"),
         )
         chosen = st.selectbox(

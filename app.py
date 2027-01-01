@@ -50,15 +50,22 @@ def main() -> None:
     def settings_page():
         settings_ui.render(engine)
 
-    page = st.navigation([
-        st.Page(home, title="Dashboard", default=True),
-        st.Page(applications_page, title="Applications", url_path="applications"),
-        st.Page(companies_page, title="Companies", url_path="companies"),
-        st.Page(interviews_page, title="Interviews", url_path="interviews"),
-        st.Page(reminders_page, title="Reminders", url_path="reminders"),
-        st.Page(emails_page, title="Emails", url_path="emails"),
-        st.Page(settings_page, title="Settings", url_path="settings"),
-    ])
+    def page_for(view, title, icon, path=None, default=False):
+        return st.Page(view, title=title, icon=f":material/{icon}:", url_path=path, default=default)
+
+    page = st.navigation({
+        "": [page_for(home, "Dashboard", "space_dashboard", default=True)],
+        "Track": [
+            page_for(applications_page, "Applications", "work", "applications"),
+            page_for(companies_page, "Companies", "apartment", "companies"),
+            page_for(interviews_page, "Interviews", "event", "interviews"),
+            page_for(reminders_page, "Reminders", "notifications", "reminders"),
+        ],
+        "Tools": [
+            page_for(emails_page, "Emails", "mail", "emails"),
+            page_for(settings_page, "Settings", "settings", "settings"),
+        ],
+    })
     try:
         page.run()
     except SQLAlchemyError:

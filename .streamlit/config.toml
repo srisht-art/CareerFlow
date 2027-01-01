@@ -1,2 +1,21 @@
 [browser]
 gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#1F6F5C"
+backgroundColor = "#F7F8FA"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1E2A38"
+borderColor = "#DDE2E8"
+showWidgetBorder = true
+baseRadius = "8px"
+font = "'Source Sans 3':https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap"
+headingFont = "'Newsreader':https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&display=swap"
+
+[theme.sidebar]
+backgroundColor = "#17232F"
+secondaryBackgroundColor = "#223344"
+textColor = "#E8EEF2"
+primaryColor = "#7FC8B2"
+borderColor = "#31465A"
