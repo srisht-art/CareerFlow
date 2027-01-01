@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     app_env: str = "development"
     database_url: str = "sqlite:///data/careerflow.db"
     sql_echo: bool = False
+    demo_mode: bool = False  # true only for the public demo
 
 
 @lru_cache
